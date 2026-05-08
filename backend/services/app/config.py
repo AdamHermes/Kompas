@@ -66,11 +66,10 @@ class Settings:
     openai_embedding_model: str
     review_data_path: Path
     embedded_review_path: Path
-    zilliz_uri: str | None
-    zilliz_token: str | None
-    zilliz_db_name: str | None
-    zilliz_collection: str
-    zilliz_top_k: int
+    firebase_service_account_path: Path | None
+    firebase_review_collection: str
+    firebase_vector_distance: str
+    vector_top_k: int
     host: str
     port: int
     cors_origins: list[str]
@@ -81,8 +80,10 @@ class Settings:
         service_dir = Path(__file__).resolve().parents[1]
         review_data = os.getenv("AI_REVIEW_DATA_PATH", "../../data/data.json")
         embedded_path = os.getenv("AI_EMBEDDED_REVIEW_PATH", "../../data/review_embeddings.json")
+        firebase_service_account = _optional("FIREBASE_SERVICE_ACCOUNT_PATH")
         cors_raw = os.getenv("AI_CORS_ORIGINS", "http://localhost:5173,http://localhost:5174")
         cors_origins = [part.strip() for part in cors_raw.split(",") if part.strip()]
+        vector_top_k_raw = os.getenv("AI_VECTOR_TOP_K", os.getenv("AI_ZILLIZ_TOP_K", "5"))
 
         return cls(
             openai_api_key=_optional_any("OPENAI_API_KEY", "OPENAI_KEY", "OPENAI_APIKEY"),
@@ -90,11 +91,14 @@ class Settings:
             openai_embedding_model=os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
             review_data_path=(service_dir / review_data).resolve(),
             embedded_review_path=(service_dir / embedded_path).resolve(),
-            zilliz_uri=_optional_secret("ZILLIZ_URI"),
-            zilliz_token=_optional_secret("ZILLIZ_TOKEN"),
-            zilliz_db_name=_optional("ZILLIZ_DB_NAME"),
-            zilliz_collection=os.getenv("AI_ZILLIZ_COLLECTION", "review_embeddings"),
-            zilliz_top_k=max(1, int(os.getenv("AI_ZILLIZ_TOP_K", "5"))),
+            firebase_service_account_path=(
+                (service_dir / firebase_service_account).resolve()
+                if firebase_service_account
+                else None
+            ),
+            firebase_review_collection=os.getenv("FIREBASE_REVIEW_COLLECTION", "review_embeddings"),
+            firebase_vector_distance=os.getenv("FIREBASE_VECTOR_DISTANCE", "COSINE").strip().upper(),
+            vector_top_k=max(1, int(vector_top_k_raw)),
             host=os.getenv("AI_SERVICE_HOST", "0.0.0.0"),
             port=int(os.getenv("AI_SERVICE_PORT", "8090")),
             cors_origins=cors_origins,

@@ -5,11 +5,11 @@ import re
 from itertools import combinations
 from pathlib import Path
 
+from .firestore_store import FirestoreReviewStore
 from .openai_client import OpenAIService
 from .reviews import load_review_documents
 from .schemas import AssistantResponse, RetrievedReview, ReviewDocument
 from .threads import ThreadStore
-from .zilliz_store import ZillizStore
 
 logger = logging.getLogger("assistant")
 
@@ -27,12 +27,12 @@ class AssistantChatService:
     def __init__(
         self,
         openai_service: OpenAIService,
-        zilliz_store: ZillizStore,
+        vector_store: FirestoreReviewStore,
         top_k: int,
         fallback_search_service: "RuleBasedAssistantService | None" = None,
     ) -> None:
         self._openai = openai_service
-        self._zilliz = zilliz_store
+        self._vector_store = vector_store
         self._top_k = top_k
         self._fallback_search = fallback_search_service
         self._fallback_doc_by_id: dict[str, ReviewDocument] = {}
@@ -53,7 +53,7 @@ class AssistantChatService:
 
     def search_only(self, query: str, top_k: int | None = None) -> list[RetrievedReview]:
         query_embedding = self._openai.embed_query(query)
-        return self._zilliz.search(query_embedding, top_k or self._top_k)
+        return self._vector_store.search(query_embedding, top_k or self._top_k)
 
     def handle_message(self, thread_id: str, text: str) -> AssistantResponse:
         text = text.strip()
