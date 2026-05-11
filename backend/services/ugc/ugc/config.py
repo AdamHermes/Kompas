@@ -31,7 +31,7 @@ DEFAULT_JUDGE_MODEL = "interfaze-beta"
 DEFAULT_EMBED_PROVIDER = "disabled"
 DEFAULT_EMBED_MODEL = "disabled"
 DEFAULT_INDEX_COLLECTION = "video_characteristics"
-DEFAULT_ZILLIZ_COLLECTION = "review_embeddings"
+DEFAULT_FIRESTORE_COLLECTION = "review_embeddings"
 DEFAULT_INTERFAZE_BASE_URL = "https://api.interfaze.ai/v1"
 DEFAULT_INTERFAZE_AUDIO_PATH = "/audio/transcriptions"
 DEFAULT_INTERFAZE_CHAT_PATH = "/chat/completions"
@@ -156,10 +156,9 @@ class UGCConfig:
 
     # Vector storage configuration
     index_collection: str
-    zilliz_uri: str | None
-    zilliz_token: str | None
-    zilliz_db_name: str | None
-    zilliz_collection: str
+    firestore_service_account_path: Path | None
+    firestore_database_id: str | None
+    firestore_collection: str
     qdrant_url: str
     qdrant_api_key: str | None
 
@@ -191,12 +190,11 @@ class UGCConfig:
             UGC_EMBED_PROVIDER: Embed provider (default: disabled)
             UGC_EMBED_MODEL: Embed model (default: disabled)
             OPENAI_API_KEY: OpenAI API key for optional embeddings
-            OPENAI_EMBEDDING_MODEL: OpenAI embedding model for Zilliz/optional embeddings
+            OPENAI_EMBEDDING_MODEL: OpenAI embedding model for Firestore/optional embeddings
             UGC_INDEX_COLLECTION: Qdrant collection (default: video_characteristics)
-            ZILLIZ_URI: Zilliz endpoint URI
-            ZILLIZ_TOKEN: Zilliz auth token
-            ZILLIZ_DB_NAME: Zilliz database name (optional)
-            AI_ZILLIZ_COLLECTION: Zilliz collection (default: review_embeddings)
+            FIREBASE_SERVICE_ACCOUNT_PATH: Firestore service account JSON path
+            FIRESTORE_DATABASE_ID: Firestore database ID (optional)
+            FIREBASE_REVIEW_COLLECTION: Firestore collection (default: review_embeddings)
             UGC_STORAGE_PATH: Video storage directory
             UGC_JOBS_PATH: Jobs data directory
             UGC_MAX_VIDEO_SIZE_MB: Max video size in MB (default: 100)
@@ -287,10 +285,16 @@ class UGCConfig:
             mistral_api_key=_optional_env("MISTRAL_API_KEY"),
             # Vector storage
             index_collection=os.getenv("UGC_INDEX_COLLECTION", DEFAULT_INDEX_COLLECTION),
-            zilliz_uri=_optional_env("ZILLIZ_URI"),
-            zilliz_token=_optional_env("ZILLIZ_TOKEN"),
-            zilliz_db_name=_optional_env("ZILLIZ_DB_NAME"),
-            zilliz_collection=os.getenv("AI_ZILLIZ_COLLECTION", DEFAULT_ZILLIZ_COLLECTION),
+            firestore_service_account_path=(
+                _resolve_service_path(fire_path, services_dir)
+                if (fire_path := _optional_env("FIREBASE_SERVICE_ACCOUNT_PATH"))
+                else None
+            ),
+            firestore_database_id=_optional_env("FIRESTORE_DATABASE_ID"),
+            firestore_collection=os.getenv(
+                "FIREBASE_REVIEW_COLLECTION",
+                DEFAULT_FIRESTORE_COLLECTION,
+            ),
             qdrant_url=os.getenv("QDRANT_URL", "http://localhost:6333"),
             qdrant_api_key=_optional_env("QDRANT_API_KEY"),
             # File storage

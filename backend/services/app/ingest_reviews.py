@@ -3,18 +3,20 @@ from __future__ import annotations
 import json
 
 from .config import Settings
+from .firestore_store import FirestoreStore
 from .openai_client import OpenAIService
 from .reviews import load_review_documents
 from .schemas import EmbeddedReviewDocument
-from .zilliz_store import ZillizStore
 
 
 def build_embedded_documents() -> list[EmbeddedReviewDocument]:
     settings = Settings.from_env()
     if not settings.openai_api_key:
         raise RuntimeError("OPENAI_API_KEY is required for offline embedding generation")
-    if not settings.zilliz_uri or not settings.zilliz_token:
-        raise RuntimeError("ZILLIZ_URI and ZILLIZ_TOKEN are required for Zilliz upload")
+    if not settings.firestore_service_account_path:
+        raise RuntimeError(
+            "FIREBASE_SERVICE_ACCOUNT_PATH is required for Firestore upload"
+        )
 
     docs = load_review_documents(settings.review_data_path)
     openai_service = OpenAIService(
@@ -48,14 +50,13 @@ def build_embedded_documents() -> list[EmbeddedReviewDocument]:
         encoding="utf-8",
     )
 
-    zilliz = ZillizStore(
-        uri=settings.zilliz_uri,
-        token=settings.zilliz_token,
-        collection_name=settings.zilliz_collection,
-        db_name=settings.zilliz_db_name,
+    firestore_store = FirestoreStore(
+        service_account_path=settings.firestore_service_account_path,
+        collection_name=settings.firestore_collection,
+        database_id=settings.firestore_database_id,
     )
-    zilliz.ensure_collection()
-    zilliz.upsert_documents(embedded)
+    firestore_store.ensure_collection()
+    firestore_store.upsert_documents(embedded)
     return embedded
 
 

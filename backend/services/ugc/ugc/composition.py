@@ -11,6 +11,7 @@ from .adapters import (
     DataJsonRepository,
     DefaultCharacteristicSerializer,
     FallbackTranscriber,
+    FirestoreVectorIndexer,
     FileSystemVideoStorage,
     HttpGeocoder,
     GroqWhisperTranscriber,
@@ -22,7 +23,6 @@ from .adapters import (
     MistralOcrExtractor,
     NoopOcrExtractor,
     QdrantVectorIndexer,
-    ZillizVectorIndexer,
 )
 from .config import UGCConfig
 from .service import UGCService
@@ -135,10 +135,10 @@ def _create_serializer() -> DefaultCharacteristicSerializer:
     return DefaultCharacteristicSerializer()
 
 
-def _create_indexer(cfg: UGCConfig) -> QdrantVectorIndexer:
+def _create_indexer(cfg: UGCConfig) -> FirestoreVectorIndexer | QdrantVectorIndexer:
     """Create vector indexer adapter."""
-    if cfg.zilliz_uri and cfg.zilliz_token and cfg.openai_api_key:
-        return ZillizVectorIndexer(cfg)
+    if cfg.firestore_service_account_path and cfg.openai_api_key:
+        return FirestoreVectorIndexer(cfg)
     return QdrantVectorIndexer(cfg)
 
 

@@ -9,7 +9,7 @@ from .openai_client import OpenAIService
 from .reviews import load_review_documents
 from .schemas import AssistantResponse, RetrievedReview, ReviewDocument
 from .threads import ThreadStore
-from .zilliz_store import ZillizStore
+from .firestore_store import FirestoreStore
 
 logger = logging.getLogger("assistant")
 
@@ -27,12 +27,12 @@ class AssistantChatService:
     def __init__(
         self,
         openai_service: OpenAIService,
-        zilliz_store: ZillizStore,
+        firestore_store: FirestoreStore,
         top_k: int,
         fallback_search_service: "RuleBasedAssistantService | None" = None,
     ) -> None:
         self._openai = openai_service
-        self._zilliz = zilliz_store
+        self._firestore = firestore_store
         self._top_k = top_k
         self._fallback_search = fallback_search_service
         self._fallback_doc_by_id: dict[str, ReviewDocument] = {}
@@ -53,7 +53,7 @@ class AssistantChatService:
 
     def search_only(self, query: str, top_k: int | None = None) -> list[RetrievedReview]:
         query_embedding = self._openai.embed_query(query)
-        return self._zilliz.search(query_embedding, top_k or self._top_k)
+        return self._firestore.search(query_embedding, top_k or self._top_k)
 
     def handle_message(self, thread_id: str, text: str) -> AssistantResponse:
         text = text.strip()
@@ -65,6 +65,11 @@ class AssistantChatService:
             results = self.search_only(text, 12 if route_mode else None)
             if route_mode:
                 results = self._pick_compact_route_results(results, 3)
+            if not results and self._fallback_search:
+                results = self._fallback_search.search_only(text, 12 if route_mode else None)
+                if route_mode:
+                    results = self._pick_compact_route_results(results, 3)
+                logger.warning("Assistant switched to local review retrieval after empty Firestore search")
         except Exception:
             logger.exception("Assistant vector search failed")
             if self._fallback_search:

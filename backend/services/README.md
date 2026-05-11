@@ -26,10 +26,10 @@ because Compose loads `./backend/.env` for `backend` and `ai-service`.
 Fill in:
 
 - `OPENAI_API_KEY`
-- `ZILLIZ_URI`
-- `ZILLIZ_TOKEN`
+- `FIREBASE_SERVICE_ACCOUNT_PATH`
+- `FIREBASE_REVIEW_COLLECTION`
 - `INTERFAZE_API_KEY` for UGC upload processing
-- `OPENAI_API_KEY` and `QDRANT_URL` if you want UGC indexing enabled
+- `OPENAI_API_KEY` and `QDRANT_URL` if you want Qdrant indexing enabled for UGC
 - `ORS_API_KEY` or `VIETMAP_API_KEY` if you want uploaded records geocoded into `data/data.json`
 
 ## Offline embed + upload

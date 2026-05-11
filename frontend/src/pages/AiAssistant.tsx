@@ -111,6 +111,7 @@ export default function AiAssistant() {
   const suggestedPois = assistant.suggestedPois;
   const suggestedPlan = assistant.suggestedPlan;
   const followUps = assistant.followUps;
+  const isRouteSuggestion = mode === 'route' || Boolean(suggestedPlan);
 
   const placeholder = useMemo(
     () => (mode === 'poi' ? 'Where to next, explorer?' : 'Plan a route: date vibe, budget, and mood'),
@@ -393,12 +394,12 @@ export default function AiAssistant() {
                   <div className="space-y-4">
                     <div className="px-1">
                       <div className="text-[11px] font-bold uppercase tracking-[0.24em] text-outline">
-                        {mode === 'poi' ? 'Suggested places' : 'Planned route stops'}
+                        {isRouteSuggestion ? 'Planned route stops' : 'Suggested places'}
                       </div>
                     </div>
 
-                    <div className={cn('grid gap-3', mode === 'poi' ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2')}>
-                      {suggestedPois.slice(0, mode === 'poi' ? 3 : 4).map((p, idx) => (
+                    <div className={cn('grid gap-3', isRouteSuggestion ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3')}>
+                      {suggestedPois.slice(0, isRouteSuggestion ? 4 : 3).map((p, idx) => (
                         <div
                           key={p.id}
                           className="bg-white rounded-2xl overflow-hidden shadow-float border border-surface-container"
@@ -425,7 +426,7 @@ export default function AiAssistant() {
                           <div className="p-3">
                             <div className="flex items-start justify-between gap-3">
                               <h3 className="font-headline font-bold text-base text-on-surface truncate">{p.name}</h3>
-                              {mode === 'route' && (
+                              {isRouteSuggestion && (
                                 <span className="rounded-full bg-surface-container-low px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.16em] text-primary">
                                   Stop {idx + 1}
                                 </span>
@@ -440,7 +441,7 @@ export default function AiAssistant() {
                                 {[p.address, p.city].filter(Boolean).join(' · ')}
                               </p>
                             )}
-                            {mode === 'poi' && (
+                            {!isRouteSuggestion && (
                               <button
                                 type="button"
                                 onClick={() => void routeToSinglePoi(p)}
@@ -456,7 +457,7 @@ export default function AiAssistant() {
                       ))}
                     </div>
 
-                    {mode === 'route' && (
+                    {isRouteSuggestion && (
                       <button
                         type="button"
                         onClick={() => void planSuggestedRoute()}

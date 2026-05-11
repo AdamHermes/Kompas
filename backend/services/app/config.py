@@ -66,11 +66,10 @@ class Settings:
     openai_embedding_model: str
     review_data_path: Path
     embedded_review_path: Path
-    zilliz_uri: str | None
-    zilliz_token: str | None
-    zilliz_db_name: str | None
-    zilliz_collection: str
-    zilliz_top_k: int
+    firestore_service_account_path: Path | None
+    firestore_database_id: str | None
+    firestore_collection: str
+    vector_top_k: int
     host: str
     port: int
     cors_origins: list[str]
@@ -90,11 +89,17 @@ class Settings:
             openai_embedding_model=os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
             review_data_path=(service_dir / review_data).resolve(),
             embedded_review_path=(service_dir / embedded_path).resolve(),
-            zilliz_uri=_optional_secret("ZILLIZ_URI"),
-            zilliz_token=_optional_secret("ZILLIZ_TOKEN"),
-            zilliz_db_name=_optional("ZILLIZ_DB_NAME"),
-            zilliz_collection=os.getenv("AI_ZILLIZ_COLLECTION", "review_embeddings"),
-            zilliz_top_k=max(1, int(os.getenv("AI_ZILLIZ_TOP_K", "5"))),
+            firestore_service_account_path=(
+                (service_dir / fire_path).resolve()
+                if (fire_path := os.getenv("FIREBASE_SERVICE_ACCOUNT_PATH", "").strip())
+                else None
+            ),
+            firestore_database_id=_optional("FIRESTORE_DATABASE_ID"),
+            firestore_collection=os.getenv("FIREBASE_REVIEW_COLLECTION", "review_embeddings"),
+            vector_top_k=max(
+                1,
+                int(os.getenv("AI_VECTOR_TOP_K", "5")),
+            ),
             host=os.getenv("AI_SERVICE_HOST", "0.0.0.0"),
             port=int(os.getenv("AI_SERVICE_PORT", "8090")),
             cors_origins=cors_origins,
