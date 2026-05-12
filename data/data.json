@@ -681,7 +681,7 @@
     "characteristic_raw": "poi=KA Tea - Trà/Trà sữa ; city=Quận 5 ; stt_source=groq ; characteristic_vi=Món ăn đa dạng (cá viên, hot dog, hamburger, khoai tây chiên, chè, trà sữa), chất lượng cao (ngon, sạch sẽ, nguyên liệu tươi), giá phải chăng (12-15k/món, combo 100k), đông khách, nhiều topping, nhân đầy đủ, vỏ bánh mềm ngọt, trà sữa đậm vị, địa điểm hút khách tại Quận 5. ; confidence=0.98 ; evidence=\"Có một thiên đường ăn vặt tuổi thơ siêu đông siêu rỉ ở đường Trần Hưng Đạo quận 5\" | \"Món nào món này siêu ngon siêu chất lượng\" | \"Đến đây muốn ăn món nào cũng có hết trơn\"",
     "video_playcount": "458600",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/tea_shop.jpg"
   },
   {
     "video_id": "7544711884323294471",
@@ -843,7 +843,7 @@
     "characteristic_raw": "poi=Samm Coffee ; city=Quận 3 ; stt_source=groq ; characteristic_vi=Không gian rộng rãi, thiết kế mang vibe nhà cổ kiểu Hàn, tone nâu gỗ ấm cũng, bàn ghế rộng thoải mái. Góc cửa kính ngập nắng, ngắm view rất đẹp. Menu đa dạng, từ các loại nước đến bánh ngọt. Cafe kết hợp sâm Hàn Quốc uống rất ngon. Bánh nướng mềm, dầy nhân. ; confidence=0.98 ; evidence=QUAN CAFE WORKSPACE MANG VIBE HAN CỰC YẾN TÍNH | Nằm ngay Rạch Bùng Bình Q3 cực yên tĩnh và ngập ánh nắng | Không gian rộng rãi, thiết kế mang vibe nhà cổ kiểu Hàn",
     "video_playcount": "21100",
     "location_type": "korean",
-    "image_url": "images/korean.jpg"
+    "image_url": "images/cafe1.jpg"
   },
   {
     "video_id": "7561312933901389064",
@@ -861,7 +861,7 @@
     "characteristic_raw": "poi=Ỏ Station ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Không gian nhẹ nhàng, nhiều tranh họp để làm việc/gặp gỡ bạn bè. Menu đa dạng với cafe, trà nóng, matcha. Trà Velvet Rose thơm dịu nhẹ, matcha Oreo không bị át vị bởi Oreo. Cà phê kết hợp mật uống ngon, hương vị nhẹ phù hợp phái nữ. Nằm trong hẻm nhỏ yên tĩnh, sân xanh mát với cây thiết xinh. ; confidence=0.95 ; evidence=Nằm trong con hẻm nhỏ yên tĩnh | Khoảng sân xanh mát, thoải mái với nhiều cây thiết xinh | Không gian nhẹ nhàng, nhiều tranh họp để làm việc hay gặp gỡ bạn bè",
     "video_playcount": "83400",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/quan3.webp"
   },
   {
     "video_id": "7563108883036753172",
@@ -969,7 +969,7 @@
     "characteristic_raw": "poi=Faro Cafe - Thảo Điền Villa ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Không gian sang trọng, bồn tắm ngoài trời, decor Giáng sinh, giá hợp lý, đồ uống thanh mát (latte, trà trái cây), đồ ăn ngon (bánh), nhân viên thân thiện (tặng quà bất ngờ), nước ngon, không gian đẹp và tối giản ; confidence=0.98 ; evidence=Ai mà lại để cái bồn tắm ngoài trời vậy ta | Cà phê ở Thảo Điệt mà tưởng như đi nghỉ dưỡng ở villa luôn | Cái quán vai tông trắng bê tối giả rất sang",
     "video_playcount": "30400",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/tea_shop.jpg"
   },
   {
     "video_id": "7564378613529824513",
@@ -1005,7 +1005,7 @@
     "characteristic_raw": "poi=Cafe Forest ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Không gian rộng rãi, bàn ghế cao phù hợp ngồi chill/học bài. Tone màu nhẹ nhàng, decor xinh xắn, chín chu. Menu đồ uống & bánh ngon, hình ảnh bắt mắt. Vibe Hàn Quốc, nhiều khung cửa sổ đón nắng. ; confidence=0.95 ; evidence=Quần caffe Vibe Hàn Với nhiều khung cửa sổ đón nắng | I do enjoy your Decor xinh xắn, chín chu Như buộc ra từ pinterest | Không gian rộng rãi, bản ghế cao Mất mẻ phụ hợp gề ngôi Chill, học bài",
     "video_playcount": "49100",
     "location_type": "korean",
-    "image_url": "images/korean.jpg"
+    "image_url": "images/cafe3.webp"
   },
   {
     "video_id": "7567718155791944967",
@@ -1059,7 +1059,7 @@
     "characteristic_raw": "poi=Hinae Coffee and Tea ; city=Quận 3 ; stt_source=groq ; characteristic_vi=Bên trong ấm cúng, decor chín chu. 3 tầng rộng rãi nhiều góc check-in sống ảo. Không gian yên tĩnh thích hợp cafe, học tập hay làm việc. Địa chỉ: 2/15C Cao Thắng, P5, Q3, giờ mở cửa 7:00-22:00. ; confidence=0.95 ; evidence=Bên trong ấm cung được decor chín chu. | Bên trong ấm cúng duoc decor chin chu. | 3 tầng rộng rãi nhiều góc check-in sống ảo",
     "video_playcount": "82400",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/tea_shop.jpg"
   },
   {
     "video_id": "7570651991689481490",
@@ -1185,7 +1185,7 @@
     "characteristic_raw": "poi=Bánh Flan Bình Thuận ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Bánh Flan Bình Thuận: giá rẻ (9k-11k/cái), nhiều vị (trứng, trà xanh, cacao, phô mai), đông sinh viên, không gian rộng, đồ uống (trà trái cây) đông khách, chủ dễ thương, phục vụ nhanh, topping trái cây tươi, giá 22k-26k ; confidence=0.98 ; evidence=\"Bán rẻ lắm luôn, có 9.000 cái à\" | \"Thường mấy bạn kêu từ 2 cá trở lên người ta mới mix vô 1 cái dĩa như vậy\" | \"Nhờ cái điểm ăn tiền của quán này đó chính là cái phần trân châu dừa siêu ngon luôn\"",
     "video_playcount": "354200",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/tea_shop.jpg"
   },
   {
     "video_id": "7578008585930640647",
@@ -1257,7 +1257,7 @@
     "characteristic_raw": "poi=Faro Cafe - Thảo Điền Villa ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Không khí giáng sinh ngập tràn, decor đẹp mắt, menu đa dạng, không gian nhẹ nhàng tinh tế, nhiều góc check-in. ; confidence=0.95 ; evidence=Không khí giáng sinh ngập tràn trong quán | Decor góc mão cùng xinh Tha hổ mũi sống ảo | Menu då dang và đẹp mắt Thơm ngon và đậm vị trà",
     "video_playcount": "3951",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/tea_shop.jpg"
   },
   {
     "video_id": "7579943007873469717",
@@ -1293,7 +1293,7 @@
     "characteristic_raw": "poi=AQUARIUS COFFEE ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Không gian rộng rãi, nhiều bàn lớn phù hợp học tập/làm việc. Decor bắt mắt với nhiều góc decor khác nhau. Menu nước đa dạng (cà phê trứng, trà trái cây, oreo dã xanh, matcha...). Signature cà phê trứng ngon. Giá cả phải chăng (từ 36k). Có chương trình đổi sách lấy nước (5kg sách đổi 1 ly nước). ; confidence=0.98 ; evidence=Không gian rộng rãi Nhiều bàn lớn, thích hợp học tập, làm việc | Decor bắt mắt Nhiều góc decor khác nhau | Menu nước đa dạng Cà phê trứng, trà trái cây, oreo đã xanh, matcha...",
     "video_playcount": "51300",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/tea_shop.jpg"
   },
   {
     "video_id": "7580297249188564242",
@@ -1365,7 +1365,7 @@
     "characteristic_raw": "poi=Lan Phong Trấn Studio Coffee ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Quán cafe vibe cổ trang mới toanh, ngập tràn concept chụp hình, decor chín chu, góc decor đa dạng, hình ảnh cực xinh, menu nước từ 39k ; confidence=0.95 ; evidence=SÀI GÒN ## LẬN PHÒNG TRẦN Quán cafe vibe cổ trang mới toanh ngập tràn concept chụp hình cực xinh | Các góc decor chín chu ti mi | Lên hình cực xinh nha",
     "video_playcount": "5240",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/tea_shop.jpg"
   },
   {
     "video_id": "7583187037008825618",
@@ -1401,7 +1401,7 @@
     "characteristic_raw": "poi=Astral Café & Patisserie ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Không gian phủ ánh sao, gợi cảm hứng chiêm tinh phương Tây. Trần quán mô phỏng dải ngân hà lấp lánh. Không gian lý tưởng cho hẹn hò, hoạt động gắn kết. Có board game, cờ các loại, tarot. Menu đa dạng: trà, cà phê, matcha từ 40k. Món nổi bật: Pistachio, Matcha latte. Vị trí gần ga metro Thảo Điền. ; confidence=0.98 ; evidence=Không gian phủ ánh sao, gợi cảm hứng chiêm tinh phương Tây. | Trần quán mô phỏng dải ngân hà lấp lánh đầy mê hoặc. | Không gian lý tưởng cho hẹn hò và các hoạt động gắn kết.",
     "video_playcount": "14300",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/tea_shop.jpg"
   },
   {
     "video_id": "7586232271888207112",
@@ -1455,7 +1455,7 @@
     "characteristic_raw": "poi=목구멍 MOGGUMUNG KOREAN BBQ THẢO ĐIỀN ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Không gian mới toanh, thoải mái và hiện đại. Chảo nướng siêu lạ. Thịt được xếp sẵn, rất hấp dẫn. Set 4 người ăn no căng. Nước chấm ngon, rau củ đa dạng. ; confidence=0.95 ; evidence=Không gian mới toanh giữa khu nhận nhịp Thảo Điền | Không gian thoải mái và hiện đại | Có chảo nướng siêu lạ",
     "video_playcount": "17000",
     "location_type": "korean",
-    "image_url": "images/korean.jpg"
+    "image_url": "images/cafe3.webp"
   },
   {
     "video_id": "7587381028394634504",
@@ -1545,7 +1545,7 @@
     "characteristic_raw": "poi=LA COFFEE CN2 ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Không gian tone gỗ trắng nâu sang trọng, ấm cúng. Nhiều góc checkin xịn xò bên ngoài. Phù hợp làm việc, học bài, nhóm đông. Menu đa dạng từ 35k (trà, cafe, matcha, bánh ngọt). Địa chỉ: 15 đường số 3, Tân Hưng, Q.7. Giờ mở cửa: 7:00 - 22:00. ; confidence=0.98 ; evidence=Tiệm cafe mới toanh siu cozy ở quận 7 | Không gian tone gỗ trắng nâu sang trọng, ấm cúng | Bên ngoài có nhiều góc checkin xịn xò",
     "video_playcount": "18900",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/tea_shop.jpg"
   },
   {
     "video_id": "7590637248077499666",
@@ -1653,7 +1653,7 @@
     "characteristic_raw": "poi=Lilia Café URBAN HILL ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Không gian sang trọng, thanh lịch, ngập tràn hoa xinh rực rỡ. Đậm chất châu Âu vừa cổ điển vừa hiện đại. Thích hợp chụp ảnh áo dài Tết. ; confidence=0.95 ; evidence=# Không gian sang trọng và thanh lịch Ngập tràn hoa xinh rực rỡ | # Không gian đậm chất châu Âu vừa có điển lại hiện đại | # Thích hợp cho các nàng thơ chụp áo dài Tết",
     "video_playcount": "103100",
     "location_type": "tea_shop",
-    "image_url": "images/tea_shop.webp"
+    "image_url": "images/tea_shop.jpg"
   },
   {
     "video_id": "7596926722889583890",
@@ -1761,7 +1761,7 @@
     "characteristic_raw": "poi=TỘ Grill N Beer ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi={'ambiance': 'nằm sau trong một con hẻm ở Phú Nhuận, được bao phủ bởi nhiều cây xanh, có không gian trong nhà và ngoài trời, mát mẻ', 'food_quality': {'gỏi_khoai_môn_khô_mực': 'khoai môn chiên với khô mực chiên giòn, gia vị trộn vừa ăn, mặn mặn ngọt ngọt, càng ăn càng dính', 'sườn_non_nướng_xốt_tỏi': 'sườn non nướng xốt tỏi đặc biệt, mướt, thơm, mềm không cứng, có ớt chung với mật ong', 'tôm_khô_nổ_muối_tiêu': 'vị mặn mặn cay cay, tôm khô càng nha càng ngọt', 'chả_mực_giả_tay': 'giòn sợt sợt, thơm dai, đóng gói để tặng quà tết', 'cá_hát_lát_nguyên_con_chiên_gion_mắm_me': 'dai thơm, chấm mắm me ngon', 'nghêu_xào_lá_quế': 'thơm, mứt rợp', 'mật_ong_đá_hành_tỏi': 'mật giữ độ tươi và ngọt, đá củi nung nóng, hơi nóng từ đá làm chín mật'}, 'price': 'giao động từ vài chục nghìn cho một món', 'service': 'phải đặt bàn trước do đông khách vào buổi chiều tối, phục vụ dân văn phòng', 'location': 'nằm trong hẻm ở Phú Nhuận, địa chỉ 159/6 Đường Hoàng Văn Thụ, Phường 8, Phú Nhuận', 'waiting_time': 'chiều tối đông nên cần đặt bàn trước', 'vibe': 'quán xịn xịn, không cần quảng cáo rầm rộ, phù hợp nhóm đông, có ưu đãi tặng đồ uống hoặc quà tặng khi gọi món nhất định'} ; confidence=0.98 ; evidence=Mọi người có công nhận với Tú một điều á Mấy cái quán ăn mà nấp hẻm không cần phải làm rầm rộ Toàn là mấy cái quán mà xịn xịn không đó Giống như cái quán này nè Nằm sau trong một con hẻm ở Phú Nhuận | Mọi người muốn ăn là phải đặt bàn trước nha Tại vì chiều tối ở đây là rất là đông luôn á Toàn là mấy anh chị dân văn phòng ghé không à | Được bao phủ bởi rất là nhiều cây xanh là mát lắm Có cả không gian ở bên trong và ngoài trời luôn",
     "video_playcount": "29800",
     "location_type": "korean",
-    "image_url": "images/korean.jpg"
+    "image_url": "images/quan1.jpg"
   },
   {
     "video_id": "7599632819060624648",
@@ -1851,7 +1851,7 @@
     "characteristic_raw": "poi=Kitchen Ăn Gì Cũng Được ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi=Không gian quán xinh xắn, menu đa dạng (Á Âu), giá sinh viên 25-45k, học sinh 59-65k. Phần ăn đầy đặn, no. Món nổi bật: cơm cuộn truyền thống chắc tay, canh kimchi đậm đà, cơm gà sốt mayo béo thơm, mì ý sốt kem béo không ngậy, mì tương đen trứng lòng đào phô mai ngon. Combo 3 sốt gà (cay ngọt, bơ tỏi, phô mai) không ngán, gà nhiều. Buổi tối đông khách, vui vẻ. ; confidence=0.98 ; evidence=Không gian thì sẽ là một chiếc quán hàng xinh xắn nhưng mà menu Á Âu có đủ nên lựa đã luôn | Mặc bằng gần chợ Tân Định nhưng mà menu thì học sinh sinh viên giá có 25-45 Rồi 59-65 cành à rẻ mà phần ăn đầy đặn no nha | Ví dụ cơm cuộn truyền thống này cuộn siêu chắc tay và to",
     "video_playcount": "68500",
     "location_type": "ice_cream",
-    "image_url": "images/ice_cream.webp"
+    "image_url": "images/quan2.jpg"
   },
   {
     "video_id": "7607346377722432788",
@@ -1888,5 +1888,149 @@
     "video_playcount": "373500",
     "location_type": "steak_house",
     "image_url": "images/steak_house.jpg"
+  },
+  {
+    "video_id": "7632147091577441554",
+    "video_url": "https://www.tiktok.com/@vietnamexpress_moments/video/7632147091577441554",
+    "poi_name": "OASIS Cafe",
+    "poi_address": "26/14 Đ. Phạm Văn Đồng, Hạnh Thông, Hồ Chí Minh, Việt Nam",
+    "poi_city": "Ho Chi Minh",
+    "lat": "10.814183887986443",
+    "lng": "106.68035135390491",
+    "geo_source": "vietmap",
+    "stt_source": "groq",
+    "confidence": "0.98",
+    "characteristic_vi": "Known for a relaxed setting and quality coffee; great for quiet afternoons.",
+    "evidence": "Known for a relaxed setting and quality coffee; great for quiet afternoons.",
+    "characteristic_raw": "poi=OASIS Cafe ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi= Known for a relaxed setting and quality coffee; great for quiet afternoons. ; confidence=0.98 ; evidence=relaxing cafe",
+    "video_playcount": "99600",
+    "location_type": "cafe",
+    "image_url": "images/oasis.jpg"
+  },
+  {
+    "video_id": "7632147091577441554",
+    "video_url": "https://www.tiktok.com/@vietnamexpress_moments/video/7632147091577441554",
+    "poi_name": "Cafe Mien Thao Moc",
+    "poi_address": "554E Đ. Minh Phụng, Bình Thới, Hồ Chí Minh, Việt Nam",
+    "poi_city": "Ho Chi Minh",
+    "lat": "10.762950269569659",
+    "lng": "106.64493718650623",
+    "geo_source": "vietmap",
+    "stt_source": "groq",
+    "confidence": "0.98",
+    "characteristic_vi": "A herbal-themed spot offering a calming vibe and natural touches.",
+    "evidence": "A herbal-themed spot offering a calming vibe and natural touches.",
+    "characteristic_raw": "poi=OASIS Cafe ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi= A herbal-themed spot offering a calming vibe and natural touches.; confidence=0.98 ; evidence=relaxing cafe",
+    "video_playcount": "99600",
+    "location_type": "cafe",
+    "image_url": "images/cafe.webp"
+  },
+  {
+    "video_id": "7632147091577441554",
+    "video_url": "https://www.tiktok.com/@vietnamexpress_moments/video/7632147091577441554",
+    "poi_name": "Vườn Thiên Giới",
+    "poi_address": "80 Đường 36, Thủ Đức, Hồ Chí Minh, Việt Nam",
+    "poi_city": "Ho Chi Minh",
+    "lat": "10.83661734369128",
+    "lng": "106.74547558650622",
+    "geo_source": "vietmap",
+    "stt_source": "groq",
+    "confidence": "0.98",
+    "characteristic_vi": "A garden-style cafe with lush plants and an outdoor feel.",
+    "evidence": "A garden-style cafe with lush plants and an outdoor feel.",
+    "characteristic_raw": "poi=OASIS Cafe ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi= A garden-style cafe with lush plants and an outdoor feel. ; confidence=0.98 ; evidence=relaxing cafe",
+    "video_playcount": "99600",
+    "location_type": "cafe",
+    "image_url": "images/cafe.webp"
+  },
+  {
+    "video_id": "7632147091577441554",
+    "video_url": "https://www.tiktok.com/@vietnamexpress_moments/video/7632147091577441554",
+    "poi_name": "Cái Tổ Chim",
+    "poi_address": "141P Võ Nguyên Giáp, Bình Trưng, Hồ Chí Minh 700000, Việt Nam",
+    "poi_city": "Ho Chi Minh",
+    "lat": "10.8105956120835",
+    "lng": "106.76011644894483",
+    "geo_source": "vietmap",
+    "stt_source": "groq",
+    "confidence": "0.98",
+    "characteristic_vi": "A distinctive, cozy spot with unique décor and intimate seating.",
+    "evidence": "A distinctive, cozy spot with unique décor and intimate seating.",
+    "characteristic_raw": "poi=OASIS Cafe ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi= AA distinctive, cozy spot with unique décor and intimate seating. ; confidence=0.98 ; evidence=relaxing cafe",
+    "video_playcount": "99600",
+    "location_type": "cafe",
+    "image_url": "images/cafe.webp"
+  },
+  {
+    "video_id": "7632147091577441554",
+    "video_url": "https://www.tiktok.com/@vietnamexpress_moments/video/7632147091577441554",
+    "poi_name": "The Cloudest",
+    "poi_address": "141p Võ Nguyên Giáp, Khu phố 3, Bình Trưng, Hồ Chí Minh 700000, Việt Nam",
+    "poi_city": "Ho Chi Minh",
+    "lat": "10.810620492975948",
+    "lng": "106.76011997764725",
+    "geo_source": "vietmap",
+    "stt_source": "groq",
+    "confidence": "0.98",
+    "characteristic_vi": "A modern, airy cafe with elevated drinks and clean interiors.",
+    "evidence": "A modern, airy cafe with elevated drinks and clean interiors.",
+    "characteristic_raw": "poi=OASIS Cafe ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi= A modern, airy cafe with elevated drinks and clean interiors.; confidence=0.98 ; evidence=relaxing cafe",
+    "video_playcount": "99600",
+    "location_type": "cafe",
+    "image_url": "images/cafe.webp"
+  },
+  {
+    "video_id": "7614819504622718229",
+    "video_url": "https://www.tiktok.com/@dichoithoii/video/7614819504622718229",
+    "poi_name": "KKV việt nam",
+    "poi_address": "28 Lê Lợi, Sài Gòn, Hồ Chí Minh, Việt Nam",
+    "poi_city": "Ho Chi Minh",
+    "lat": "10.774519597087487",
+    "lng": "106.70077083805431",
+    "geo_source": "vietmap",
+    "stt_source": "groq",
+    "confidence": "0.98",
+    "characteristic_vi": "trung tâm mua sắm hiện đại Quận 1, điểm đến mới ở Sài Gòn, trải nghiệm mua sắm thú vị, KKV trung tâm mua sắm màu vàng, đánh giá KKV Quận 1, khu mua sắm nổi bật tại Sài Gòn, khám phá điểm mua sắm mới, KKV dịch vụ và tiện ích",
+    "evidence": "trung tâm mua sắm Quận 1, KKV tại Sài Gòn, mua sắm hiện đại Quận 1, điểm đến mới ở Sài Gòn, trải nghiệm mua sắm thú vị, KKV trung tâm mua sắm màu vàng, đánh giá KKV Quận 1, khu mua sắm nổi bật tại Sài Gòn, khám phá điểm mua sắm mới, KKV dịch vụ và tiện ích",
+    "characteristic_raw": "poi=OASIS Cafe ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi= trung tâm mua sắm Quận 1, KKV tại Sài Gòn, mua sắm hiện đại Quận 1, điểm đến mới ở Sài Gòn, trải nghiệm mua sắm thú vị, KKV trung tâm mua sắm màu vàng, đánh giá KKV Quận 1, khu mua sắm nổi bật tại Sài Gòn, khám phá điểm mua sắm mới, KKV dịch vụ và tiện ích; confidence=0.98 ; evidence=relaxing cafe",
+    "video_playcount": "99600",
+    "location_type": "shopping_mall",
+    "image_url": "images/shopping_mall.jpg"
+  },
+  {
+    "video_id": "7612692964170648850",
+    "video_url": "https://www.tiktok.com/@beli.review/video/7612692964170648850",
+    "poi_name": "Công Viên Ba Son",
+    "poi_address": "QPJ5+974, Cầu Ba Son, Sài Gòn, Hồ Chí Minh, Việt Nam",
+    "poi_city": "Ho Chi Minh",
+    "lat": "10.780871954609315",
+    "lng": "106.70834964993252",
+    "geo_source": "vietmap",
+    "stt_source": "groq",
+    "confidence": "0.98",
+    "characteristic_vi": "ông viên mới ở Sài Gòn, công viên bờ sông Bạch Đằng, công viên Ba Son Sài Gòn, nơi ngắm cầu Ba Son, địa điểm đẹp ở TP HCM, công viên đẹp gần trung tâm, địa chỉ công viên Ba Son, công viên mới mở tại Sài Gòn, công viên đẹp gần cầu Bạch Đằng, công viên ven sông Bạch Đằng",
+    "evidence": "ông viên mới ở Sài Gòn, công viên bờ sông Bạch Đằng, công viên Ba Son Sài Gòn, nơi ngắm cầu Ba Son, địa điểm đẹp ở TP HCM, công viên đẹp gần trung tâm, địa chỉ công viên Ba Son, công viên mới mở tại Sài Gòn, công viên đẹp gần cầu Bạch Đằng, công viên ven sông Bạch Đằng",
+    "characteristic_raw": "poi=OASIS Cafe ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi= ông viên mới ở Sài Gòn, công viên bờ sông Bạch Đằng, công viên Ba Son Sài Gòn, nơi ngắm cầu Ba Son, địa điểm đẹp ở TP HCM, công viên đẹp gần trung tâm, địa chỉ công viên Ba Son, công viên mới mở tại Sài Gòn, công viên đẹp gần cầu Bạch Đằng, công viên ven sông Bạch Đằng; confidence=0.98 ; evidence=relaxing cafe",
+    "video_playcount": "99600",
+    "location_type": "park",
+    "image_url": "images/park.jpg"
+  },
+  {
+    "video_id": "7612692964170648851",
+    "video_url": "https://www.tiktok.com/@ngocduy_diachianuong/video/7615106512263892245",
+    "poi_name": "GUM FASTFOOD",
+    "poi_address": "245/4 Nguyễn Trãi, Cầu Ông Lãnh, Hồ Chí Minh, Việt Nam",
+    "poi_city": "Ho Chi Minh",
+    "lat": "10.764549474965184",
+    "lng": "106.687736820115",
+    "geo_source": "vietmap",
+    "stt_source": "groq",
+    "confidence": "0.98",
+    "characteristic_vi": "Món ngon giá rẻ, đồ âu đa dạng, ăn trưa và tối",
+    "evidence": "Món ngon giá rẻ, đồ âu đa dạng, ăn trưa và tối",
+    "characteristic_raw": "poi=OASIS Cafe ; city=Thành phố Hồ Chí Minh ; stt_source=groq ; characteristic_vi= Món ngon giá rẻ, đồ âu đa dạng, ăn trưa và tối; confidence=0.98 ; evidence=relaxing cafe",
+    "video_playcount": "99600",
+    "location_type": "place",
+    "image_url": "images/place.jpg"
   }
 ]

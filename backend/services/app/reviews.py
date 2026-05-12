@@ -25,15 +25,19 @@ def _normalize_image_url(raw: str | None) -> str | None:
     lower = value.lower()
     if lower.startswith("http://") or lower.startswith("https://") or lower.startswith("data:"):
         return value
-    if value.startswith("/assets/"):
+    if value.startswith("/data/images/"):
         return value
-    if value.startswith("assets/"):
+    if value.startswith("data/images/"):
         return f"/{value}"
     if value.startswith("/images/"):
-        return f"/assets{value}"
+        return f"/data{value}"
     if value.startswith("images/"):
-        return f"/assets/{value}"
-    return f"/assets/{value.lstrip('/')}"
+        return f"/data/{value}"
+    if value.startswith("/assets/images/"):
+        return f"/data/images/{value[len('/assets/images/') :]}"
+    if value.startswith("assets/images/"):
+        return f"/data/images/{value[len('assets/images/') :]}"
+    return f"/data/images/{value.lstrip('/')}"
 
 
 def load_review_documents(path: Path) -> list[ReviewDocument]:

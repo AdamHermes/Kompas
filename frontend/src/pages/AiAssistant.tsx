@@ -2,6 +2,7 @@ import { Bot, MapPin, PlusCircle, Send, Sparkles } from 'lucide-react';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { resolveApiBase } from '@/api/baseUrl';
 import { getApiClient } from '@/api/getClient';
 import type { ChatMessage, Poi, RoutePlanRequest } from '@/api/types';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -56,10 +57,42 @@ function buildFocusedPoiPrompt(poi: Poi) {
 }
 
 function generatedPoiImage(poi: Poi) {
-  return `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encodeURIComponent(
-    `${poi.name}, Ho Chi Minh City travel photo, vibrant urban destination, realistic editorial composition`
-  )}&image_size=landscape_16_9`;
+  const title = poi.name.trim() || 'Suggested place';
+  const subtitle = poi.city?.trim() || 'Ho Chi Minh City';
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+      <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#dbeafe" />
+          <stop offset="55%" stop-color="#c7d2fe" />
+          <stop offset="100%" stop-color="#bfdbfe" />
+        </linearGradient>
+        <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#0f766e" stop-opacity="0.18" />
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="675" fill="url(#bg)" />
+      <circle cx="180" cy="120" r="120" fill="#ffffff" fill-opacity="0.35" />
+      <circle cx="1030" cy="110" r="150" fill="#ffffff" fill-opacity="0.25" />
+      <circle cx="960" cy="560" r="200" fill="#ffffff" fill-opacity="0.2" />
+      <rect x="72" y="88" width="1056" height="499" rx="36" fill="url(#glow)" />
+      <rect x="104" y="126" width="148" height="148" rx="28" fill="#ffffff" fill-opacity="0.82" />
+      <path d="M178 170c-25.4 0-46 20.6-46 46 0 35.7 46 84 46 84s46-48.3 46-84c0-25.4-20.6-46-46-46zm0 63.3c-9.6 0-17.3-7.8-17.3-17.3 0-9.6 7.8-17.3 17.3-17.3 9.6 0 17.3 7.8 17.3 17.3 0 9.6-7.8 17.3-17.3 17.3z" fill="#1d4ed8"/>
+      <text x="104" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Kompas Pick</text>
+      <text x="104" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#475569">Image unavailable</text>
+      <text x="318" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#0f172a">${title}</text>
+      <text x="318" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#334155">${subtitle}</text>
+      <text x="318" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#475569">Preview artwork is temporarily unavailable.</text>
+      <text x="318" y="456" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#475569">You can still route to this place.</text>
+    </svg>
+  `;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
+
+const assistantApiBase =
+  resolveApiBase(import.meta.env.VITE_AI_API_BASE_URL as string | undefined) ||
+  resolveApiBase(import.meta.env.VITE_API_BASE_URL as string | undefined);
 
 function resolvePoiImageUrl(raw?: string) {
   const value = (raw ?? '').trim();
@@ -68,11 +101,31 @@ function resolvePoiImageUrl(raw?: string) {
   if (lower.startsWith('http://') || lower.startsWith('https://') || lower.startsWith('data:')) {
     return value;
   }
-  if (value.startsWith('/assets/')) return value;
-  if (value.startsWith('assets/')) return `/${value}`;
-  if (value.startsWith('/images/')) return `/assets${value}`;
-  if (value.startsWith('images/')) return `/assets/${value}`;
-  return `/assets/${value.replace(/^\/+/, '')}`;
+  if (value.startsWith('/data/images/')) {
+    return assistantApiBase ? `${assistantApiBase}${value}` : value;
+  }
+  if (value.startsWith('data/images/')) {
+    const normalized = `/${value}`;
+    return assistantApiBase ? `${assistantApiBase}${normalized}` : normalized;
+  }
+  if (value.startsWith('/assets/images/')) {
+    const normalized = value.replace(/^\/assets/, '');
+    return assistantApiBase ? `${assistantApiBase}${normalized}` : normalized;
+  }
+  if (value.startsWith('assets/images/')) {
+    const normalized = `/${value.replace(/^assets\//, '')}`;
+    return assistantApiBase ? `${assistantApiBase}${normalized}` : normalized;
+  }
+  if (value.startsWith('/images/')) {
+    const normalized = `/data${value}`;
+    return assistantApiBase ? `${assistantApiBase}${normalized}` : normalized;
+  }
+  if (value.startsWith('images/')) {
+    const normalized = `/data/${value}`;
+    return assistantApiBase ? `${assistantApiBase}${normalized}` : normalized;
+  }
+  const normalized = `/data/images/${value.replace(/^\/+/, '')}`;
+  return assistantApiBase ? `${assistantApiBase}${normalized}` : normalized;
 }
 
 type AssistantFocusState = {
@@ -325,8 +378,8 @@ export default function AiAssistant() {
       </div>
 
       <div className="relative z-10 h-full flex flex-col justify-end">
-        <div className="bg-surface-container-low/95 backdrop-blur-2xl rounded-t-lg mx-2 shadow-ambient border-t border-white/20 h-[90vh] lg:h-[92vh] flex flex-col">
-          <div className="flex flex-col items-center pt-2 pb-3">
+        <div className="bg-surface-container-low/95 backdrop-blur-2xl rounded-t-lg mx-2 shadow-ambient border-t border-white/20 h-[94vh] lg:h-[96vh] flex flex-col">
+          <div className="flex flex-col items-center pt-1 pb-3">
             <div className="w-10 h-1 bg-surface-container-highest rounded-full mb-5" />
             <div className="bg-surface-container-highest/60 p-1 rounded-full flex gap-1 w-[92%] max-w-2xl">
               <button
@@ -366,7 +419,7 @@ export default function AiAssistant() {
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-4 lg:px-6 space-y-6 pb-44">
+          <div className="flex-1 overflow-y-auto px-4 lg:px-6 space-y-6 pb-40">
             {messages.map((m, messageIndex) => (
               <Fragment key={m.id}>
                 <div className={cn('flex', m.role === 'assistant' ? 'justify-start' : 'justify-end')}>
@@ -404,11 +457,11 @@ export default function AiAssistant() {
                           key={p.id}
                           className="bg-white rounded-2xl overflow-hidden shadow-float border border-surface-container"
                         >
-                          <div className="relative h-20 bg-surface-container-low">
+                          <div className="relative h-48 md:h-64 bg-surface-container-low">
                             <img
                               src={poiImageErrors[p.id] ? generatedPoiImage(p) : resolvePoiImageUrl(p.imageUrl) || generatedPoiImage(p)}
                               alt={p.name}
-                              className="h-full w-full object-cover"
+                              className="h-full w-full object-cover object-center"
                               loading="lazy"
                               onError={(event) => {
                                 if (poiImageErrors[p.id]) return;

@@ -21,7 +21,9 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { cn } from '@/lib/utils';
 import { useVibeMapStore } from '@/stores/vibemapStore';
 
-const apiBase = resolveApiBase(import.meta.env.VITE_API_BASE_URL as string | undefined);
+const recommendationApiBase =
+  resolveApiBase(import.meta.env.VITE_AI_API_BASE_URL as string | undefined) ||
+  resolveApiBase(import.meta.env.VITE_API_BASE_URL as string | undefined);
 
 function isoTime(ts: string) {
   try {
@@ -80,18 +82,64 @@ function metersBetween(a: { lat: number; lng: number }, b: { lat: number; lng: n
 }
 
 function generatedRecommendationImage(poi: Poi) {
-  return `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encodeURIComponent(
-    `${poi.name}, Ho Chi Minh City social meetup hotspot, modern editorial travel photography, vibrant urban nightlife, cinematic lighting, realistic`
-  )}&image_size=landscape_4_3`;
+  const title = poi.name.trim() || 'Nearby recommendation';
+  const subtitle = poi.city?.trim() || 'Ho Chi Minh City';
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+      <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e0f2fe" />
+          <stop offset="52%" stop-color="#e9d5ff" />
+          <stop offset="100%" stop-color="#f8fafc" />
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="900" rx="48" fill="url(#bg)" />
+      <circle cx="160" cy="150" r="130" fill="#ffffff" fill-opacity="0.4" />
+      <circle cx="1040" cy="170" r="170" fill="#ffffff" fill-opacity="0.28" />
+      <circle cx="990" cy="760" r="220" fill="#ffffff" fill-opacity="0.24" />
+      <rect x="88" y="96" width="1024" height="708" rx="36" fill="#0f172a" fill-opacity="0.08" />
+      <rect x="132" y="148" width="164" height="164" rx="30" fill="#ffffff" fill-opacity="0.84" />
+      <path d="M214 192c-28.7 0-52 23.3-52 52 0 40.3 52 94.7 52 94.7S266 284.3 266 244c0-28.7-23.3-52-52-52zm0 71.4c-10.8 0-19.4-8.7-19.4-19.4s8.7-19.4 19.4-19.4 19.4 8.7 19.4 19.4-8.7 19.4-19.4 19.4z" fill="#2563eb"/>
+      <text x="132" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Nearby pick</text>
+      <text x="132" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#475569">Image unavailable</text>
+      <text x="350" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="700" fill="#0f172a">${title}</text>
+      <text x="350" y="422" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#334155">${subtitle}</text>
+      <text x="350" y="496" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#475569">Preview artwork is temporarily unavailable.</text>
+      <text x="350" y="536" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#475569">Use vibe check to inspect the place details.</text>
+    </svg>
+  `;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
 function recommendationImageSrc(poi: Poi) {
   const raw = (poi.imageUrl ?? '').trim();
   if (!raw) return generatedRecommendationImage(poi);
   if (/^https?:\/\//i.test(raw)) return raw;
-  const normalized = raw.replace(/^\/+/, '');
-  if (!normalized) return generatedRecommendationImage(poi);
-  return apiBase ? `${apiBase}/assets/${normalized}` : `/assets/${normalized}`;
+  if (raw.startsWith('/data/images/')) {
+    return recommendationApiBase ? `${recommendationApiBase}${raw}` : raw;
+  }
+  if (raw.startsWith('data/images/')) {
+    const normalized = `/${raw}`;
+    return recommendationApiBase ? `${recommendationApiBase}${normalized}` : normalized;
+  }
+  if (raw.startsWith('/assets/images/')) {
+    const normalized = raw.replace(/^\/assets/, '');
+    return recommendationApiBase ? `${recommendationApiBase}${normalized}` : normalized;
+  }
+  if (raw.startsWith('assets/images/')) {
+    const normalized = `/${raw.replace(/^assets\//, '')}`;
+    return recommendationApiBase ? `${recommendationApiBase}${normalized}` : normalized;
+  }
+  if (raw.startsWith('/images/')) {
+    const normalized = `/data${raw}`;
+    return recommendationApiBase ? `${recommendationApiBase}${normalized}` : normalized;
+  }
+  if (raw.startsWith('images/')) {
+    const normalized = `/data/${raw}`;
+    return recommendationApiBase ? `${recommendationApiBase}${normalized}` : normalized;
+  }
+  const normalized = `/data/images/${raw.replace(/^\/+/, '')}`;
+  return recommendationApiBase ? `${recommendationApiBase}${normalized}` : normalized;
 }
 
 type RecommendationAccent = {
@@ -552,10 +600,10 @@ export default function SocialHub() {
                       key={poi.id}
                       className="group rounded-2xl border border-slate-200/60 bg-white p-4 shadow-sm transition-all hover:border-primary/30"
                     >
-                      <div className="mb-3 h-24 overflow-hidden rounded-xl bg-slate-100">
+                      <div className="mb-3 h-28 overflow-hidden rounded-xl bg-slate-100">
                         <img
                           alt={poi.name}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                           src={recommendationImageSrc(poi)}
                           onError={(event) => {
                             const fallback = generatedRecommendationImage(poi);

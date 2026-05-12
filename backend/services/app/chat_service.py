@@ -12,6 +12,8 @@ from .threads import ThreadStore
 from .firestore_store import FirestoreStore
 
 logger = logging.getLogger("assistant")
+POI_CHAT_RESULT_LIMIT = 3
+ROUTE_CHAT_RESULT_LIMIT = 3
 
 
 def _is_route_request(text: str) -> bool:
@@ -60,23 +62,30 @@ class AssistantChatService:
         self._threads.add_message(thread_id, "user", text)
 
         route_mode = _is_route_request(text)
+        target_limit = ROUTE_CHAT_RESULT_LIMIT if route_mode else POI_CHAT_RESULT_LIMIT
         results: list[RetrievedReview] = []
         try:
-            results = self.search_only(text, 12 if route_mode else None)
+            results = self.search_only(text, 12 if route_mode else target_limit)
             if route_mode:
-                results = self._pick_compact_route_results(results, 3)
+                results = self._pick_compact_route_results(results, target_limit)
+            else:
+                results = results[:target_limit]
             if not results and self._fallback_search:
-                results = self._fallback_search.search_only(text, 12 if route_mode else None)
+                results = self._fallback_search.search_only(text, 12 if route_mode else target_limit)
                 if route_mode:
-                    results = self._pick_compact_route_results(results, 3)
+                    results = self._pick_compact_route_results(results, target_limit)
+                else:
+                    results = results[:target_limit]
                 logger.warning("Assistant switched to local review retrieval after empty Firestore search")
         except Exception:
             logger.exception("Assistant vector search failed")
             if self._fallback_search:
                 try:
-                    results = self._fallback_search.search_only(text, 12 if route_mode else None)
+                    results = self._fallback_search.search_only(text, 12 if route_mode else target_limit)
                     if route_mode:
-                        results = self._pick_compact_route_results(results, 3)
+                        results = self._pick_compact_route_results(results, target_limit)
+                    else:
+                        results = results[:target_limit]
                     logger.warning("Assistant switched to local review retrieval after vector search failure")
                 except Exception:
                     logger.exception("Assistant local retrieval fallback also failed")
@@ -289,7 +298,8 @@ class RuleBasedAssistantService:
         self._threads.add_message(thread_id, "user", text)
 
         route_mode = _is_route_request(text)
-        results = self.search_only(text, 3 if route_mode else self._top_k)
+        target_limit = ROUTE_CHAT_RESULT_LIMIT if route_mode else POI_CHAT_RESULT_LIMIT
+        results = self.search_only(text, target_limit)
 
         if self._openai:
             contexts = []

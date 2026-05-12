@@ -4,6 +4,7 @@ import logging
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from ugc.ugc.router import create_ugc_router
 
@@ -31,6 +32,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+images_dir = settings.review_data_path.parent / "images"
+if images_dir.is_dir():
+    app.mount("/data/images", StaticFiles(directory=str(images_dir)), name="review-images-data")
+    app.mount("/images", StaticFiles(directory=str(images_dir)), name="review-images")
 
 def build_assistant_service() -> AssistantChatService | RuleBasedAssistantService:
     if not settings.openai_api_key:
