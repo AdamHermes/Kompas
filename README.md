@@ -9,6 +9,13 @@
 
 Kompas is a Ho Chi Minh City discovery app that combines route planning, AI-assisted POI recommendations, live social meetup rooms, and UGC ingestion from short videos.
 
+## Demo Videos
+
+| 🇻🇳 Tiếng Việt | 🇬🇧 English |
+|:---:|:---:|
+| [![Kompas demo tiếng Việt](https://img.youtube.com/vi/SFN0BCedO8c/hqdefault.jpg)](https://www.youtube.com/watch?v=SFN0BCedO8c) | [![Kompas English demo](https://img.youtube.com/vi/5T97yl1GmkA/hqdefault.jpg)](https://www.youtube.com/watch?v=5T97yl1GmkA) |
+| [Xem demo](https://www.youtube.com/watch?v=SFN0BCedO8c) | [Watch demo](https://www.youtube.com/watch?v=5T97yl1GmkA) |
+
 ## What This Project Includes
 
 - Discovery planner with time-budgeted stop selection (knapsack-based POI picking using `video_playcount`).
